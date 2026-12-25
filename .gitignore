@@ -1,0 +1,16 @@
+# build output
+build/
+*.apk
+*.apk.idsig
+
+# signing keys (never commit)
+*.jks
+*.keystore
+
+# optional Shizuku API dex (fetch yourself, see README)
+shizuku_api.dex
+
+# local config / logs
+*.log
+.idea/
+*.iml
