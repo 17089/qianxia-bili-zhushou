@@ -1,11 +1,21 @@
 # 千夏比例助手 (DF43 Ratio Assistant)
 
+![icon](res/drawable-nodpi/chinatsu_avatar.jpg)
+
 把手机游戏以 **4:3 比例、无黑边、触摸准确** 的方式运行的 Android 工具。
 同时是 **LSPosed 模块** 与 **虚拟屏（Virtual Display）** 工具的完整开源实现。
 
 > ⚠️ 免责声明：本项目**仅供学习交流**，请在下载后 **24 小时内删除**。
 > 使用本工具修改游戏客户端属于非官方修改，可能违反游戏协议，导致封号等后果，由使用者自行承担。
 > 请勿用于商业、代练、外挂或倒卖。
+
+---
+
+## 效果图
+
+| 无畏契约（ROOT 模式虚拟屏） | 三角洲（ROOT 模式虚拟屏） | 设置页 |
+|---|---|---|
+| ![valorant](doc/screenshot_valorant.jpg) | ![delta](doc/screenshot_delta.jpg) | ![settings](doc/screenshot_settings.jpg) |
 
 ---
 
@@ -61,7 +71,7 @@
 ### 方案 B：虚拟屏（Virtual Display）
 
 - root 助手（`ShellInj.java`，`app_process` 以 `su 1000` 运行）通过 Binder 服务
-  `df43.vd` 创建 `VirtualDisplay`：
+  `qxblzs.vd` 创建 `VirtualDisplay`：
   - `1440x1080`、density `320`、flags `PUBLIC|TRUSTED`、`setLimitedFrameRate(120)`；
   - 用 `resize(w+1,h)` 再 `resize(w,h)` 抖一下清除 `mInfo` 缓存，让 120fps 模式生效；
 - `MirrorActivity` 在物理屏全屏放一个 1440x1080 布局的 `SurfaceView`（直显，不经 App 重绘），
@@ -85,7 +95,7 @@
 ├── src/com/df43/ratio/        # 主要源码
 │   ├── MainActivity.java      # 主界面 / 设置 / 启动逻辑 / 免责声明
 │   ├── MirrorActivity.java    # 虚拟屏镜像 Activity（SurfaceView 直显 + 触摸注入）
-│   ├── ShellInj.java          # root/Shizuku 助手（Binder 服务 df43.vd）
+│   ├── ShellInj.java          # root/Shizuku 助手（Binder 服务 qxblzs.vd）
 │   ├── Hook.java              # LSPosed 注入逻辑
 │   ├── RatioConfig.java       # df43.conf 读写
 │   ├── CaptchaView.java       # 验证码控件

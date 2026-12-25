@@ -1,4 +1,4 @@
-package com.df43.ratio;
+package com.qxblzs.qianxia7;
 
 import java.io.BufferedReader;
 import java.io.File;
@@ -183,7 +183,7 @@ public final class RatioConfig {
 
     public static Spec readFromPrefs() {
         try {
-            File f = new File("/data/user/0/com.df43.ratio/shared_prefs/config.xml");
+            File f = new File("/data/user/0/com.qxblzs.qianxia7/shared_prefs/config.xml");
             if (!f.canRead()) return null;
             BufferedReader r = new BufferedReader(new FileReader(f));
             StringBuilder sb = new StringBuilder();
@@ -299,12 +299,12 @@ public final class RatioConfig {
 
     public static void writeFile(int w, int h) {
         try {
-            File dir = new File("/data/user/0/com.df43.ratio/shared_prefs");
+            File dir = new File("/data/user/0/com.qxblzs.qianxia7/shared_prefs");
             dir.setExecutable(true, false);
             dir.setReadable(true, false);
             File prefs = new File(dir, "config.xml");
             prefs.setReadable(true, false);
-            new File("/data/user/0/com.df43.ratio").setExecutable(true, false);
+            new File("/data/user/0/com.qxblzs.qianxia7").setExecutable(true, false);
         } catch (Throwable ignored) {
         }
     }

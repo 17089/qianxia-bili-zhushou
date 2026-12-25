@@ -1,4 +1,4 @@
-package com.df43.ratio;
+package com.qxblzs.qianxia7;
 
 import android.content.Context;
 import android.content.ContextWrapper;
@@ -16,11 +16,11 @@ import java.lang.reflect.Method;
 
 /**
  * Root 端服务（su + app_process 启动）：
- *   app_process -Djava.class.path=<apk> /system/bin com.df43.ratio.ShellInj
+ *   app_process -Djava.class.path=<apk> /system/bin com.qxblzs.qianxia7.ShellInj
  *
  * 1) 拿 Context → DisplayManager（ActivityThread 的 systemMain 在 MIUI 上会因主题文件抛异常，
  *    所以先用 currentActivityThread 的 systemContext；拿不到就构造一个最小 ContextWrapper 反射 new DisplayManager(ctx)）
- * 2) 用 ServiceManager.addService("df43.vd", binder) 注册 Binder 服务
+ * 2) 用 ServiceManager.addService("qxblzs.vd", binder) 注册 Binder 服务
  * 3) App（MirrorActivity）通过 Binder 调：
  *    TX_SETUP  : 传 Surface + 宽高 + density + flags → 创建虚拟屏（4:3），返回 displayId
  *    TX_TOUCH  : 传 MotionEvent → 反射 InputManager.injectInputEvent 注入虚拟屏
@@ -28,8 +28,8 @@ import java.lang.reflect.Method;
  */
 public final class ShellInj {
 
-    public static final String SERVICE = "df43.vd";
-    public static final String DESCRIPTOR = "com.df43.ratio.VD";
+    public static final String SERVICE = "qxblzs.vd";
+    public static final String DESCRIPTOR = "com.qxblzs.qianxia7.VD";
     public static final int TX_SETUP = 1;
     public static final int TX_TOUCH = 2;
     public static final int TX_RELEASE = 3;

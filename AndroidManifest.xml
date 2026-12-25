@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
-    package="com.df43.ratio"
+    package="com.qxblzs.qianxia7"
     android:versionCode="54"
     android:versionName="2.48">
 
@@ -34,15 +34,15 @@
             android:enabled="true"
             android:exported="true"
             android:multiprocess="false"
-            android:authorities="com.df43.ratio.shizuku" />
+            android:authorities="com.qxblzs.qianxia7.shizuku" />
 
         <activity
-            android:name="com.df43.ratio.ProbeActivity"
+            android:name="com.qxblzs.qianxia7.ProbeActivity"
             android:exported="false"
             android:theme="@android:style/Theme.Material.NoActionBar.Fullscreen" />
 
         <activity
-            android:name="com.df43.ratio.MirrorActivity"
+            android:name="com.qxblzs.qianxia7.MirrorActivity"
             android:exported="false"
             android:screenOrientation="landscape"
             android:configChanges="orientation|screenSize|screenLayout|smallestScreenSize|keyboardHidden|keyboard|density|uiMode"
@@ -50,7 +50,7 @@
             android:label="无畏契约 4:3" />
 
         <activity
-            android:name="com.df43.ratio.MainActivity"
+            android:name="com.qxblzs.qianxia7.MainActivity"
             android:exported="true"
             android:configChanges="orientation|screenSize|screenLayout|smallestScreenSize|keyboardHidden|keyboard|density|uiMode"
             android:theme="@android:style/Theme.Material.NoActionBar"

@@ -1,4 +1,4 @@
-package com.df43.ratio;
+package com.qxblzs.qianxia7;
 
 import android.app.Activity;
 import android.os.Bundle;

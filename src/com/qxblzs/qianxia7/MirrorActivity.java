@@ -1,4 +1,4 @@
-package com.df43.ratio;
+package com.qxblzs.qianxia7;
 
 import android.app.Activity;
 import android.content.ComponentName;
@@ -24,7 +24,7 @@ import java.lang.reflect.Method;
  * 无畏契约 4:3「专用屏」：
  *
  *  1. 本 Activity 在物理屏全屏显示 TextureView；
- *  2. 通过 root 服务（ShellInj，app_process 起，Binder 服务 df43.vd）创建受信任虚拟屏（4:3，1440x1080），
+ *  2. 通过 root 服务（ShellInj，app_process 起，Binder 服务 qxblzs.vd）创建受信任虚拟屏（4:3，1440x1080），
  *     输出 Surface 来自 TextureView 的 SurfaceTexture（镜像画面铺满 → 无黑边）；
  *  3. root 服务用 am start --display <虚拟屏id> 把游戏拉进虚拟屏（游戏按 4:3 渲染）；
  *  4. 物理屏上的触摸由 TextureView 收到，坐标按 虚拟屏宽高/View 宽高 缩放成游戏坐标，
@@ -45,8 +45,8 @@ public class MirrorActivity extends Activity {
     private static final int VD_FPS = 120;
     // 虚拟屏 flags：PUBLIC(1) | TRUSTED(1024) —— 受信任的公共虚拟屏，别的 App 的 Activity 才允许被拉上去
     private static final int VD_FLAGS = 1 | 1024;
-    private static final String SERVICE = "df43.vd";
-    private static final String DESCRIPTOR = "com.df43.ratio.VD";
+    private static final String SERVICE = "qxblzs.vd";
+    private static final String DESCRIPTOR = "com.qxblzs.qianxia7.VD";
     private static final int TX_SETUP = 1;
     private static final int TX_TOUCH = 2;
     private static final int TX_RELEASE = 3;
@@ -189,7 +189,7 @@ public class MirrorActivity extends Activity {
 
         startHelper();
 
-        // 等 root 服务注册好（Binder 服务 df43.vd）
+        // 等 root 服务注册好（Binder 服务 qxblzs.vd）
         IBinder b = null;
         for (int i = 0; i < 150 && b == null; i++) {
             b = getService();
@@ -262,7 +262,7 @@ public class MirrorActivity extends Activity {
                 shExec("pkill -f '[c]om.df43.ratio.ShellInj'").waitFor();
             } catch (Throwable ignored) {
             }
-            // 允许 untrusted_app 查 df43.vd 这个自定义服务（SELinux 默认拒绝 find）
+            // 允许 untrusted_app 查 qxblzs.vd 这个自定义服务（SELinux 默认拒绝 find）
             // 每次启动都先补一下策略，重启后也有效
             try {
                 String patch = "/data/adb/ksud sepolicy patch 'allow untrusted_app default_android_service service_manager find'";
@@ -273,7 +273,7 @@ public class MirrorActivity extends Activity {
             // 以 uid 1000(system) 运行：DisplayManagerService 的 validatePackageName(callingUid, packageName)
             // 只认 uid 自己的包名；uid 1000 的包名是 android，并且系统 uid 持有 ADD_TRUSTED_DISPLAY 等权限
             String cmd = "app_process -Djava.class.path=" + apk
-                    + " /system/bin com.df43.ratio.ShellInj >/dev/null 2>&1 &";
+                    + " /system/bin com.qxblzs.qianxia7.ShellInj >/dev/null 2>&1 &";
             if (szMode) {
                 shExec("su 1000 -c '" + cmd + "'");
             } else {

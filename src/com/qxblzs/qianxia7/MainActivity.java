@@ -1,4 +1,4 @@
-package com.df43.ratio;
+package com.qxblzs.qianxia7;
 
 import android.app.Activity;
 import android.animation.ValueAnimator;
@@ -2560,7 +2560,7 @@ public class MainActivity extends Activity {
             java.util.List<String> res = new java.util.ArrayList<String>();
             Cursor c = db.rawQuery(
                     "SELECT app_pkg_name FROM scope WHERE module_pkg_name = ? AND user_id = 0",
-                    new String[]{"com.df43.ratio"});
+                    new String[]{"com.qxblzs.qianxia7"});
             while (c.moveToNext()) res.add(c.getString(0));
             c.close();
             db.close();
